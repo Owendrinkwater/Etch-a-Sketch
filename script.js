@@ -10,10 +10,34 @@ function createGrid(size) {
       // Adjust size dynamically
       square.style.width = `calc(100% / ${size})`;
       square.style.height = `calc(100% / ${size})`;
+
+      //click and drag effect
+      let isDrawing = false;
+
+      document.addEventListener("mousedown", () => {
+        isDrawing = true;
+      });
+
+      document.addEventListener("mouseup", () => {
+        isDrawing = false
+      });
   
       // Hover effect
+
+      square.addEventListener("mousedown", () => {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+
+        square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      });
       square.addEventListener("mouseover", () => {
-        square.style.backgroundColor = "black";
+        if (!isDrawing) return
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+
+        square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       });
   
       container.appendChild(square);
