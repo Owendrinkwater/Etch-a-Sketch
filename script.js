@@ -8,15 +8,18 @@ function createGrid(size) {
     document.addEventListener("mousedown", () => isDrawing = true);
     document.addEventListener("mouseup", () => isDrawing = false);
 
-    //eraser mode
+    //Draw mode, erase mode toggle
     let mode = "draw";
     const modeBtn = document.getElementById("modeBtn");
     modeBtn.addEventListener("click", () => {
       mode = (mode === "draw") ? "erase" : "draw";
       modeBtn.textContent = `Mode: ${mode}`;
+
+      modeBtn.style.backgroundColor = (mode === "draw") ? "black" : "red";
+      modeBtn.style.color = "white";
     });
 
-
+  
   
     for (let i = 0; i < size * size; i++) {
       const square = document.createElement("div");
@@ -36,11 +39,19 @@ function createGrid(size) {
 
       // Hover effect
       square.addEventListener("mousedown", () => {
-        square.style.backgroundColor = getRandomColor();
+        if (mode === "draw") {
+          square.style.backgroundColor = getRandomColor();
+        } else if (mode === "erase") {
+          square.style.backgroundColor = ""
+        }
       });
       square.addEventListener("mouseover", () => {
-        if (!isDrawing) return
-        square.style.backgroundColor = getRandomColor();
+        if (!isDrawing) return;
+        if (mode === "draw") {
+          square.style.backgroundColor = getRandomColor();
+        } else if (mode === "erase") {
+          square.style.backgroundColor = ""
+        }
       });
   
       container.appendChild(square);
