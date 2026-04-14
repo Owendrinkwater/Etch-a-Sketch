@@ -2,6 +2,21 @@ function createGrid(size) {
     const container = document.getElementById("container");
   
     container.innerHTML = "";
+
+    //click and drag effect
+    let isDrawing = false;
+    document.addEventListener("mousedown", () => isDrawing = true);
+    document.addEventListener("mouseup", () => isDrawing = false);
+
+    //eraser mode
+    let mode = "draw";
+    const modeBtn = document.getElementById("modeBtn");
+    modeBtn.addEventListener("click", () => {
+      mode = (mode === "draw") ? "erase" : "draw";
+      modeBtn.textContent = `Mode: ${mode}`;
+    });
+
+
   
     for (let i = 0; i < size * size; i++) {
       const square = document.createElement("div");
@@ -11,33 +26,21 @@ function createGrid(size) {
       square.style.width = `calc(100% / ${size})`;
       square.style.height = `calc(100% / ${size})`;
 
-      //click and drag effect
-      let isDrawing = false;
-
-      document.addEventListener("mousedown", () => {
-        isDrawing = true;
-      });
-
-      document.addEventListener("mouseup", () => {
-        isDrawing = false
-      });
-  
-      // Hover effect
-
-      square.addEventListener("mousedown", () => {
+      //helper for getting a random color
+      const getRandomColor = () => {
         const r = Math.floor(Math.random() * 256);
         const g = Math.floor(Math.random() * 256);
         const b = Math.floor(Math.random() * 256);
+        return `rgb(${r}, ${g}, ${b})`;
+      };
 
-        square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      // Hover effect
+      square.addEventListener("mousedown", () => {
+        square.style.backgroundColor = getRandomColor();
       });
       square.addEventListener("mouseover", () => {
         if (!isDrawing) return
-        const r = Math.floor(Math.random() * 256);
-        const g = Math.floor(Math.random() * 256);
-        const b = Math.floor(Math.random() * 256);
-
-        square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        square.style.backgroundColor = getRandomColor();
       });
   
       container.appendChild(square);
