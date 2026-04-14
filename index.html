@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./script.js" defer></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;  
+            align-items: center;     
+            height: 100vh;
+            margin: 0;
+          }
+        
+        #container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 960px;
+            height: 960px;
+        }
+
+        .square {
+            width: calc(100% / 16);
+            height: calc(100% / 16);
+            box-sizing: border-box;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <button id="resizeBtn">Change Grid Size</button>
+    <div id="container"></div>
+</body>
+</html>
