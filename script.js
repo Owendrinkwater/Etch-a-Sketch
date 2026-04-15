@@ -19,6 +19,15 @@ function createGrid(size) {
       modeBtn.style.color = "white";
     });
 
+    //clear grid
+    const clearBtn = document.getElementById("clearBtn");
+    clearBtn.addEventListener("click", () => {
+      const squares = document.querySelectorAll(".square");
+      squares.forEach(square => {
+        square.style.backgroundColor = "";
+      });
+    });
+
   
   
     for (let i = 0; i < size * size; i++) {
